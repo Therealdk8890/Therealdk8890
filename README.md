@@ -2,6 +2,14 @@
 
 Building **local-first security infrastructure for autonomous AI agents**: evidence you can inspect, authority you can revoke, and enforcement outside the agent's control.
 
+## Pick a first project
+
+| What you want to check | Where to start |
+| --- | --- |
+| Did my agent skip a required step? | [Run the Python gate demo](https://github.com/Therealdk8890/dpk-gate-demo) or [inspect a Swift fallback](https://github.com/Therealdk8890/dpk-starter). Both use scripted inputs. |
+| Can I revoke a tool call before it runs? | [Try the WarrantKit refund example](https://github.com/Therealdk8890/WarrantKit#try-it-in-60-seconds). The second refund should be denied. |
+| Does the supplied evidence support a generated claim? | Try ClaimProofKit in [Swift](https://github.com/Therealdk8890/ClaimProofKit) or [Python](https://github.com/Therealdk8890/ClaimProofKitPython). |
+
 ## NobodySystems
 
 **Independent control and verification infrastructure for autonomous AI agents.**
@@ -35,13 +43,14 @@ Each engine has its **own trust boundary and independent Apache-2.0 release**. E
 
 **Explore the stack:** [Public architecture, evaluation scope & OSS/commercial boundary](https://github.com/Therealdk8890/DProvenanceKit/blob/main/docs/NOBODYSYSTEMS.md) · [WarrantKit authority proof](https://github.com/Therealdk8890/WarrantKit/blob/main/docs/GETTING_STARTED.md) · [AgentContainment host-boundary proof](https://github.com/Therealdk8890/AgentContainment#reproduce-the-host-boundary-proof) · [Request a controlled private-alpha evaluation](mailto:danielpaulkissel@gmail.com?subject=NobodySystems%20private-alpha%20evaluation)
 
-## More verifiable AI tooling
+## Python testing tools
 
-- **[dpk-gate-demo](https://github.com/Therealdk8890/dpk-gate-demo)** — a reproducible CI demonstration that catches a skipped verification step even when an agent's answer looks right.
-- **[dprovenancekit-action](https://github.com/Therealdk8890/dprovenancekit-action)** — GitHub Action for provenance and decision-path regression gates.
-- **[DProvenanceKitPython](https://github.com/Therealdk8890/DProvenanceKitPython)** — Python SDK and CLI for local provenance workflows.
+- [pytest-flakedoctor](https://github.com/Therealdk8890/pytest-flakedoctor) investigates flaky tests and reports reproduction commands.
+- [hermetic-sandbox](https://github.com/Therealdk8890/hermetic-sandbox) controls clocks, randomness and network access in tests.
+- [interleave-test](https://github.com/Therealdk8890/interleave-test) explores thread schedules and replays failures.
+- [cancelscope](https://github.com/Therealdk8890/cancelscope) adds cooperative cancellation to synchronous workers.
 
-**DProvenanceKit website:** [dprovenance.dev](https://dprovenance.dev)
+[Add a DProvenanceKit gate to GitHub Actions](https://github.com/Therealdk8890/dprovenancekit-action) · [dprovenance.dev](https://dprovenance.dev)
 
 ---
 

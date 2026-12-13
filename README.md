@@ -1,57 +1,42 @@
-# Danny - Verifiable AI & Agent Security
+# Danny Kissel
 
-Building **local-first security infrastructure for autonomous AI agents**: evidence you can inspect, authority you can revoke, and enforcement outside the agent's control.
+I build open-source tools for testing AI agents and debugging Python. My favorite bugs are the ones that hide behind a passing test.
 
-## Pick a first project
+## Did the agent actually check?
 
-| What you want to check | Where to start |
-| --- | --- |
-| Did my agent skip a required step? | [Run the Python gate demo](https://github.com/Therealdk8890/dpk-gate-demo) or [inspect a Swift fallback](https://github.com/Therealdk8890/dpk-starter). Both use scripted inputs. |
-| Can I revoke a tool call before it runs? | [Try the WarrantKit refund example](https://github.com/Therealdk8890/WarrantKit#try-it-in-60-seconds). The second refund should be denied. |
-| Does the supplied evidence support a generated claim? | Try ClaimProofKit in [Swift](https://github.com/Therealdk8890/ClaimProofKit) or [Python](https://github.com/Therealdk8890/ClaimProofKitPython). |
+Two versions of a loan agent return the same answer. One skips verification.
 
-## NobodySystems
+| Run | Recorded steps | Answer | CI gate |
+| --- | --- | --- | --- |
+| Baseline | retrieve → plan → verify → answer | approved | Pass |
+| After a change | retrieve → answer | approved | Fail |
 
-**Independent control and verification infrastructure for autonomous AI agents.**
+[**DProvenanceKit for Python**](https://github.com/Therealdk8890/DProvenanceKitPython) compares the steps you instrument. Try the built-in demo with Python 3.9+ in a fresh environment. It uses sample traces and needs no API key.
 
-**NobodySystems** is the separately licensed **operational/control-plane layer** that brings three independently usable open-source engines together. The goal is to let teams govern what an AI agent is authorized to do, constrain the runtime that executes it, and verify the evidence afterward—without asking the agent to police itself.
-
-| Layer | Project | Responsibility |
-| --- | --- | --- |
-| **Evidence** | **[DProvenanceKit](https://github.com/Therealdk8890/DProvenanceKit)** · [Python SDK](https://github.com/Therealdk8890/DProvenanceKitPython) | Local AI decision-path recording, regression testing, attestation, and offline verification of instrumented evidence. |
-| **Authority** | **[WarrantKit](https://github.com/Therealdk8890/WarrantKit)** | Scoped, expiring, epoch-bound execution Warrants and guarded action authorization. |
-| **Enforcement** | **[AgentContainment](https://github.com/Therealdk8890/AgentContainment)** | External workload controls, controller-issued execution leases, and Linux containment/verification primitives. |
-| **Operations** | **NobodySystems** · private alpha | Coordinates local policies, guarded tool operations, operator workflows, and separately executed evidence verification. |
-
-**The stack, at a glance**
-
-```text
-                    NobodySystems
-            Operations / control plane
-                   (private alpha)
-                         |
-         +---------------+---------------+
-         |               |               |
-     EVIDENCE        AUTHORITY       ENFORCEMENT
-   DProvenanceKit    WarrantKit     AgentContainment
-    record/verify   scope/fence     constrain/verify
+```sh
+python -m pip install dprovenancekit
+dpk demo
 ```
 
-Each engine has its **own trust boundary and independent Apache-2.0 release**. Evidence does not grant authority. A valid Warrant does not prove an action was enforced. A verified receipt does not establish that every underlying claim is true.
+The demo succeeds when it catches the regression. [Inspect the loan example](https://github.com/Therealdk8890/dpk-gate-demo) · [Add a GitHub Actions check](https://github.com/Therealdk8890/dprovenancekit-action) · [Try the Swift starter](https://github.com/Therealdk8890/dpk-starter)
 
-**Current scope:** NobodySystems is a **private alpha**, not a production SaaS or a general-purpose hostile-agent sandbox. The local controller, immutable policies, bounded guarded tools, operator interfaces, and evidence-bundle verification are implemented for constrained evaluations. Fleet orchestration, hosted editions, organization-wide policy workflows, and enterprise guarantees are **planned, not shipped**.
+## Two more problems I work on
 
-**Explore the stack:** [Public architecture, evaluation scope & OSS/commercial boundary](https://github.com/Therealdk8890/DProvenanceKit/blob/main/docs/NOBODYSYSTEMS.md) · [WarrantKit authority proof](https://github.com/Therealdk8890/WarrantKit/blob/main/docs/GETTING_STARTED.md) · [AgentContainment host-boundary proof](https://github.com/Therealdk8890/AgentContainment#reproduce-the-host-boundary-proof) · [Request a controlled private-alpha evaluation](mailto:danielpaulkissel@gmail.com?subject=NobodySystems%20private-alpha%20evaluation)
+| Problem | Try it |
+| --- | --- |
+| **A pytest test fails only sometimes.** | [**pytest-flakedoctor**](https://github.com/Therealdk8890/pytest-flakedoctor) runs the test under different conditions. Try the included example to find a hash seed that reproduces the failure. |
+| **An agent still holds permission to issue a refund.** | [**WarrantKit**](https://github.com/Therealdk8890/WarrantKit#try-it-in-60-seconds) checks authority at the tool boundary. Run the refund demo and see why only the first call goes through. |
 
-## Python testing tools
+If you try one of these tools, I'd love to hear what happened. Open an issue in that project with the smallest example you can share, what you expected and what you saw. Please use synthetic data and leave out credentials.
 
-- [pytest-flakedoctor](https://github.com/Therealdk8890/pytest-flakedoctor) investigates flaky tests and reports reproduction commands.
-- [hermetic-sandbox](https://github.com/Therealdk8890/hermetic-sandbox) controls clocks, randomness and network access in tests.
-- [interleave-test](https://github.com/Therealdk8890/interleave-test) explores thread schedules and replays failures.
-- [cancelscope](https://github.com/Therealdk8890/cancelscope) adds cooperative cancellation to synchronous workers.
+<details>
+<summary>More tools for agent security, evidence and Python testing</summary>
 
-[Add a DProvenanceKit gate to GitHub Actions](https://github.com/Therealdk8890/dprovenancekit-action) · [dprovenance.dev](https://dprovenance.dev)
+- [DProvenanceKit for Swift](https://github.com/Therealdk8890/DProvenanceKit) records and compares runs on Apple platforms. [Documentation and live demo](https://dprovenance.dev/)
+- [AgentContainment](https://github.com/Therealdk8890/AgentContainment) checks actions against a policy and provides separate Linux workload controls.
+- ClaimProofKit compares generated claims with supplied evidence in [Swift](https://github.com/Therealdk8890/ClaimProofKit) and [Python](https://github.com/Therealdk8890/ClaimProofKitPython).
+- [hermetic-sandbox](https://github.com/Therealdk8890/hermetic-sandbox) controls time and randomness in tests. [interleave-test](https://github.com/Therealdk8890/interleave-test) replays thread schedules. [cancelscope](https://github.com/Therealdk8890/cancelscope) adds cooperative cancellation to synchronous Python.
 
----
+</details>
 
-*Design principle: authority must remain independent of the agent; enforcement must be independently checked; verification must state exactly what was proven.*
+**For teams evaluating agent controls** · [NobodySystems architecture and private-alpha scope](https://github.com/Therealdk8890/DProvenanceKit/blob/main/docs/NOBODYSYSTEMS.md) · [Request an evaluation](mailto:danielpaulkissel@gmail.com?subject=NobodySystems%20private-alpha%20evaluation)

@@ -4,12 +4,13 @@ I build open-source tools for testing AI agents and debugging Python. My favorit
 
 ## Did the agent actually check?
 
-Two versions of a loan agent return the same answer. One skips verification.
+[Run the loan agent in CI](https://github.com/Therealdk8890/dpk-gate-demo).
+Two versions return the same answer. One skips verification.
 
 | Run | Recorded steps | Answer | CI gate |
 | --- | --- | --- | --- |
 | Baseline | retrieve → plan → verify → answer | approved | Pass |
-| After a change | retrieve → answer | approved | Fail |
+| After a change | retrieve → plan → answer | approved | Fail (high) |
 
 [**DProvenanceKit for Python**](https://github.com/Therealdk8890/DProvenanceKitPython) compares the steps you instrument. Try the built-in demo with Python 3.9+ in a fresh environment. It uses sample traces and needs no API key.
 
@@ -18,7 +19,7 @@ python -m pip install dprovenancekit
 dpk demo
 ```
 
-The demo succeeds when it catches the regression. [Inspect the loan example](https://github.com/Therealdk8890/dpk-gate-demo) · [Add a GitHub Actions check](https://github.com/Therealdk8890/dprovenancekit-action) · [Try the Swift starter](https://github.com/Therealdk8890/dpk-starter)
+The built-in demo succeeds when it catches the regression. [Try the loan example locally](https://github.com/Therealdk8890/dpk-gate-demo#run-it) · [Add a GitHub Actions check](https://github.com/Therealdk8890/dprovenancekit-action) · [Try the Swift starter](https://github.com/Therealdk8890/dpk-starter)
 
 ## Two more problems I work on
 
